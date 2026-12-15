@@ -1,10 +1,10 @@
 # Hearsay
 
-**Highlight text in any app, press Ctrl+Alt+S, and hear it read aloud.**
+**Press Ctrl+Alt+S to hear selected text. Press Ctrl+Alt+D to dictate at the cursor.**
 
-Hearsay is a free, offline "select-to-speak" reader for **Windows** and **Linux**. Highlight text anywhere (a web page, a PDF, an email, a document, a terminal, a chat message), press one hotkey, and a natural-sounding voice reads it to you.
+Hearsay is a free Windows and Linux app for reading aloud and typing with your voice. Highlight a paragraph in a web page, PDF or email to listen to it. Click in an editable field to see English words appear while you speak.
 
-The voice is [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), a high-quality neural text-to-speech model that runs **entirely on your own computer**. There's no account, no subscription and no cloud service. Nothing you read ever leaves your machine.
+Both speech models run on your computer. Hearsay requires no account or subscription and sends no audio or text to a transcription service.
 
 This repository hosts the **ready-to-run downloads**. The source code lives at **[Gouldy-C/hearsay](https://github.com/Gouldy-C/hearsay)**.
 
@@ -12,21 +12,22 @@ This repository hosts the **ready-to-run downloads**. The source code lives at *
 
 ## ⬇️ Download
 
-| System | Download | Size |
-|--------|----------|------|
-| **Windows 10 / 11** (64-bit) | **[hearsay-windows-x64-setup.exe](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/hearsay-windows-x64-setup.exe)** (installer, recommended) | 18.6 MB |
-| Windows, no install | [hearsay-windows-x64-portable.zip](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/hearsay-windows-x64-portable.zip) | 36.4 MB |
-| **Ubuntu / Debian** (24.04 or newer, 64-bit) | **[hearsay-linux-amd64.deb](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/hearsay-linux-amd64.deb)** | 41.0 MB |
-| **Other Linux** (x86-64) | **[hearsay-linux-x64.tar.gz](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/hearsay-linux-x64.tar.gz)** | 53.3 MB |
+| System | Download |
+|--------|----------|
+| **Windows 10 / 11** (64-bit) | **[hearsay-windows-x64-setup.exe](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/hearsay-windows-x64-setup.exe)** (installer, recommended) |
+| Windows, no install | [hearsay-windows-x64-portable.zip](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/hearsay-windows-x64-portable.zip) |
+| **Ubuntu 24.04+ / Debian 13+** (64-bit) | **[hearsay-linux-amd64.deb](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/hearsay-linux-amd64.deb)** |
+| **Other Linux** (x86-64) | **[hearsay-linux-x64.tar.gz](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/hearsay-linux-x64.tar.gz)** |
 
-These links always point to the newest version. Checksums are in [`SHA256SUMS.txt`](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/SHA256SUMS.txt); every version is listed on the [Releases page](https://github.com/Gouldy-C/hearsay-releases/releases).
+These links always point to the newest version. Checksums are in [`SHA256SUMS.txt`](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/SHA256SUMS.txt).
 
-On first start, Hearsay downloads its voice model once (about 350 MB). After that it works completely offline.
+The first launch downloads the voice model (about 350 MB). The first press of **Ctrl+Alt+D** downloads the optional dictation model (about 475 MB). Each feature works offline after its download.
 
 ---
 
 ## What it does
 
+- **Live dictation** types as you speak in supported text fields. [Set up your microphone and try it](#live-dictation).
 - 🗣️ **Reads any highlighted text aloud:** select text, press **Ctrl+Alt+S**, listen. Pressing it again on new text interrupts the old reading and starts the new one.
 - 🎙️ **Natural voices:** 28 English voices with US and UK accents, female and male. Keep a favorite female and a favorite male voice one click away in the tray menu, and preview any voice before choosing it.
 - ⚡ **Starts almost instantly:** the first few words are spoken a fraction of a second after the hotkey. Long text is read sentence by sentence while the rest is prepared in the background.
@@ -43,8 +44,7 @@ On first start, Hearsay downloads its voice model once (about 350 MB). After tha
 - ⏯️ **Full control:** stop, pause/resume, faster and slower hotkeys all take effect immediately. It can also read whatever is on the clipboard.
 - 🔒 **Private by design:**
   - fully offline, with no telemetry;
-  - never reads password fields;
-  - leaves your clipboard exactly as it was.
+  - dictation rejects fields identified as passwords and leaves the clipboard alone.
 - ⚙️ **Easy to adjust:** the tray menu follows your system's light or dark theme, and has a **Settings** submenu for every option. Changes apply immediately, with no config files needed.
 - 🆓 **Free and open source** (GPL-3.0).
 
@@ -72,7 +72,7 @@ A speaker icon appears in the system tray (you may need to click the **^** arrow
 
 **Uninstall:** **Settings → Apps → Installed apps → Hearsay → Uninstall**. The uninstaller asks whether to also delete your settings and the downloaded voice.
 
-### Ubuntu / Debian (24.04 or newer)
+### Ubuntu 24.04+ / Debian 13+
 
 Download **[hearsay-linux-amd64.deb](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/hearsay-linux-amd64.deb)**, then in a terminal in your Downloads folder:
 
@@ -106,7 +106,7 @@ This installs Hearsay to `~/.local/bin`, adds an app-menu entry, and does the sa
 > **Linux desktop support:**
 > - **GNOME** (Ubuntu's default desktop), on Wayland or Xorg: hotkeys are set up automatically.
 > - **Other X11 desktops:** hotkeys register directly.
-> - **Other Wayland desktops** (KDE Plasma, Sway, Hyprland): bind the command `hearsay speak` to a key in your desktop's keyboard settings.
+> - **Other Wayland desktops** (KDE Plasma, Sway, Hyprland): bind `hearsay speak`, `hearsay dictate` and `hearsay stop` to separate keys in your desktop's keyboard settings.
 >
 > Hearsay finds the highlighted text through the desktop accessibility bus (AT-SPI), or else through the "middle-click" selection.
 
@@ -128,12 +128,27 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 
 ## Using Hearsay
 
+### Live dictation
+
+1. Press **Ctrl+Alt+D** once to download the optional speech recognition model (about 475 MB). Check the tray or `hearsay status` for progress. Setup leaves the microphone off.
+2. Click where you want to type, for example in an email draft, chat box or document. Press **Ctrl+Alt+D** again. Wait for **Listening** in the tray before speaking. The first session takes a moment to load.
+3. Speak in English. Words appear at the cursor while you talk. Hearsay uses the default microphone. You can pause between phrases.
+4. Press **Ctrl+Alt+D** to finish the last word and stop. **Ctrl+Alt+X** discards pending speech immediately. Text already typed stays in the field.
+
+You can also use **Start dictation** in the tray. The speaker icon changes to a red dot when the microphone is listening. Change the shortcut under **Settings → Hotkeys → Live dictation** if your desktop already uses it.
+
+Keep the same field focused. Hearsay stops if it detects a focus change and refuses fields identified as passwords. It leaves the clipboard alone. Hearsay keeps audio in memory and does not save recordings or log transcripts. The destination app handles dictated text like other text you type.
+
+- **Windows** uses UI Automation to check focus and sends Unicode keyboard input. Elevated windows and controls that reject simulated typing may block it. Check **Settings → Privacy & security → Microphone** for desktop app access.
+- **Linux** requires accessibility support and a field that implements AT-SPI EditableText. Enable accessibility in Hearsay and refocus the field if necessary. Some browsers, terminals and custom editors expose read-only accessibility interfaces.
+
 ### Hotkeys
 
 | Keys | Action |
 |------|--------|
 | **Ctrl+Alt+S** | **Read the highlighted text** |
-| Ctrl+Alt+X | Stop reading |
+| **Ctrl+Alt+D** | Start or finish live dictation |
+| Ctrl+Alt+X | Stop reading or cancel pending dictation |
 | Ctrl+Alt+P | Pause / resume |
 | Ctrl+Alt+= | Read faster |
 | Ctrl+Alt+- | Read slower |
@@ -145,6 +160,7 @@ Every hotkey can be changed from the tray menu (**Settings → Hotkeys**).
 
 Click the speaker icon in the system tray for:
 
+- **Start dictation** or **Finish dictation** controls the microphone.
 - **Female voice / Male voice:** your two favorite voices, one click each. Choosing a voice plays a short preview.
 - **More voices:** all 28 voices, grouped by accent (US / UK) and gender. The one you pick becomes your featured voice for that gender.
 - **Speed:** 0.75× to 2×.
@@ -183,6 +199,7 @@ Everything in the tray is also available from a terminal. On Windows, tick **Add
 
 ```text
 hearsay start | quit | status       start / stop / check the background service
+hearsay dictate                     start or finish dictation (first use downloads the model)
 hearsay speak                       read the highlighted text (what Ctrl+Alt+S does)
 hearsay say "Hello there"           read some text aloud (also: --file notes.txt, or pipe text into `hearsay say -`)
 hearsay stop | pause | faster | slower | read-clipboard | toggle-voice
@@ -202,7 +219,7 @@ hearsay install | uninstall         per-user install / removal
 | | Windows | Linux |
 |-|---------|-------|
 | Settings | `%APPDATA%\hearsay\config.toml` | `~/.config/hearsay/config.toml` |
-| Voice model | `%LOCALAPPDATA%\hearsay\models\` | `~/.local/share/hearsay/models/` |
+| Voice and dictation models | `%LOCALAPPDATA%\hearsay\models\` | `~/.local/share/hearsay/models/` |
 | Log | `%LOCALAPPDATA%\hearsay\hearsay.log` | `~/.local/share/hearsay/hearsay.log` |
 
 Most people never need to touch the settings file, because the tray's **Settings** menu covers every option. It's plain text if you want to edit it by hand.
@@ -213,7 +230,7 @@ Most people never need to touch the settings file, because the tray's **Settings
 
 **Start with `hearsay doctor`.** It checks:
 
-- the voice model;
+- the voice and dictation models;
 - audio output;
 - hotkeys;
 - the background service.
@@ -226,6 +243,7 @@ If that doesn't explain it, open the log from the tray (**Settings → Open log 
 | A short delay before speech starts | Tray → **Settings → Headphones & audio wake-up**: keep the headphones awake longer between readings. |
 | "No text selected" | Make sure the text is really highlighted. On Windows, apps running as administrator can't be read by normal apps. |
 | A Chrome or Electron app reads nothing on Linux | Start the app with `--force-renderer-accessibility`. |
+| Dictation does not type | Check the tray for **Listening**, confirm microphone access, and try a standard text field. On Linux, enable accessibility before focusing the field. |
 | Ctrl+Alt+S does nothing | Run `hearsay doctor`. Another app may already be using that key; pick a different one under **Settings → Hotkeys**. |
 | Windows "protected your PC" warning | Click **More info → Run anyway**. |
 
@@ -235,16 +253,17 @@ If that doesn't explain it, open the log from the tray (**Settings → Open log 
 
 - **Windows:** Windows 10 or 11, 64-bit.
 - **Linux:** x86-64 with glibc 2.39 or newer (Ubuntu 24.04+, Debian 13+, Fedora 40+ and similar), and a PulseAudio, PipeWire or ALSA sound setup.
-- **Disk:** about 450 MB, including the voice model.
+- **Disk:** allow 2 GB of free space for the app, both models and temporary downloads.
 - **CPU and memory:** any modern CPU. The voice runs on the CPU (no GPU needed) and uses up to about 450 MB of RAM while speaking.
-- **Internet:** only for the one-time voice download.
+- **Microphone:** required for dictation. Hearsay uses your default input device.
+- **Internet:** required for the initial model downloads.
 
 ---
 
 ## How it works
 
 1. **Capture:** when you press the hotkey, Hearsay asks the focused app for its selected text.
-   - **Windows** uses UI Automation, which never touches your clipboard. If an app doesn't support it, Hearsay copies the selection and then puts your clipboard back exactly as it was.
+   - **Windows** uses UI Automation, which never touches your clipboard. If an app doesn't support it, Hearsay can copy the selection and try to restore the previous clipboard contents.
    - **Linux** uses the AT-SPI accessibility bus, or the PRIMARY selection (what middle-click pastes).
 2. **Clean up:**
    - wrapped lines and hyphenated words are joined back together;
@@ -254,6 +273,8 @@ If that doesn't explain it, open the log from the tray (**Settings → Open log 
 4. **Speak:** the first few words are synthesized immediately and start playing while the rest is prepared. Stop, pause, speed and voice changes take effect right away.
 
 The voice model is [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0. It's downloaded from the [sherpa-onnx model releases](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models), and its SHA-256 checksum is verified before use.
+
+Dictation uses [NVIDIA Nemotron 3.5 ASR Streaming 0.6B](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) with the English language setting. Hearsay downloads the [160 ms INT8 export](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models) separately and verifies its SHA-256 before extraction. The 160 ms chunk size describes the model. Actual typing delay depends on the audio device, processor and speech. The model is licensed under [OpenMDW 1.1](https://openmdw.ai/license/1-1/).
 
 ---
 
