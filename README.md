@@ -135,9 +135,13 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 1. Press **Ctrl+Alt+D** once to download the optional speech recognition model (about 475 MB). Check the tray or `hearsay status` for progress. Setup leaves the microphone off.
 2. Click where you want to type, for example in an email draft, chat box or document. Press **Ctrl+Alt+D** again. Wait for **Listening** in the tray before speaking. The first session takes a moment to load.
 3. Speak in English. Words appear at the cursor while you talk. Hearsay uses the default microphone. You can pause between phrases.
-4. Press **Ctrl+Alt+D** to finish the last word and stop. **Ctrl+Alt+X** discards pending speech immediately. Text already typed stays in the field.
+4. In the default **Press to toggle** mode, press **Ctrl+Alt+D** again to finish the last word and stop. **Ctrl+Alt+X** discards pending speech immediately. Text already typed stays in the field.
 
-You can also use **Start dictation** in the tray. The speaker icon changes to a red dot when the microphone is listening. Change the shortcut under **Settings → Hotkeys → Live dictation** if your desktop already uses it.
+Use **Ctrl+Alt+D** or **Start dictation** in the tray. If an editable field already has focus, Hearsay starts right away. Otherwise it waits up to 15 seconds with the microphone off. Click or tab into an editable field to start, or press **Ctrl+Alt+X** to cancel. Password and read-only fields do not start the microphone. The speaker icon changes to a red dot when the microphone is listening. Change the shortcut under **Settings → Hotkeys → Live dictation** if your desktop already uses it.
+
+Open **Settings → Hotkeys → Dictation key** on Windows or X11 to choose **Press to toggle** or **Hold to talk**. In hold mode, hold the shortcut while speaking and release the main key to finish. Releasing before a field is ready cancels the request. If holding a key combination interferes with your editor, choose **F8** under **Live dictation**. Tray clicks and `hearsay dictate` still toggle.
+
+On Wayland, GNOME custom shortcuts send only a press, so they use toggle mode. On a compositor with separate key-down and key-up bindings, bind `hearsay dictate-press` and `hearsay dictate-release` to the same key with repeat disabled. Hearsay must already be running.
 
 Keep the same field focused. Hearsay stops if it detects a focus change and refuses fields identified as passwords. It leaves the clipboard alone. Hearsay keeps audio in memory and does not save recordings or log transcripts. The destination app handles dictated text like other text you type.
 
@@ -165,7 +169,7 @@ The icon shows what Hearsay is doing. Open the menu for the same status in words
 | Icon | Activity |
 | --- | --- |
 | Blue speaker | Ready |
-| Amber hourglass | Preparing speech, starting or finishing dictation, or processing a download |
+| Amber hourglass | Preparing speech, waiting for an editable field, starting or finishing dictation, or processing a download |
 | Green play button | Reading aloud |
 | Purple pause bars | Playback paused |
 | Red circle | Listening to the microphone |
@@ -212,6 +216,8 @@ Use the command line to control speech and dictation. Manage updates from the tr
 ```text
 hearsay start | quit | status       start / stop / check the background service
 hearsay dictate                     start or finish dictation (first use downloads the model)
+hearsay dictate-press               start a held session on Linux (service must be running)
+hearsay dictate-release             finish the matching Linux session
 hearsay speak                       read the highlighted text (what Ctrl+Alt+S does)
 hearsay say "Hello there"           read some text aloud (also: --file notes.txt, or pipe text into `hearsay say -`)
 hearsay stop | pause | faster | slower | read-clipboard | toggle-voice
@@ -255,7 +261,8 @@ If that doesn't explain it, open the log from the tray (**Settings → Open log 
 | A short delay before speech starts | Increase **Settings → Audio → Audio wake-up → Keep headphones awake**. |
 | "No text selected" | Make sure the text is really highlighted. On Windows, apps running as administrator can't be read by normal apps. |
 | A Chrome or Electron app reads nothing on Linux | Start the app with `--force-renderer-accessibility`. |
-| Dictation does not type | Check the tray for **Listening**, confirm microphone access, and try a standard text field. On Linux, enable accessibility before focusing the field. |
+| Dictation does not type | Focus an editable text field within 15 seconds and wait for the red recording icon. Check microphone access. On Linux, enable accessibility before focusing the field. |
+| Ctrl+Alt+D does nothing on Windows | Run `hearsay doctor` to check for a shortcut conflict. Try **Settings → Hotkeys → Live dictation → F8**. |
 | Ctrl+Alt+S does nothing | Run `hearsay doctor`. Another app may already be using that key; pick a different one under **Settings → Hotkeys**. |
 | Windows "protected your PC" warning | The installer is unsigned. [Verify the download](#verifying-your-download-optional) before running it. |
 
