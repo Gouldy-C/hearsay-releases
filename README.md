@@ -6,7 +6,7 @@ Hearsay is a free Windows and Linux app for reading aloud and typing with your v
 
 Both speech models run on your computer. Hearsay requires no account or subscription and sends no audio or text to a transcription service.
 
-This repository hosts the **ready-to-run downloads**. The source code lives at **[Gouldy-C/hearsay](https://github.com/Gouldy-C/hearsay)**.
+This repository hosts the **ready-to-run downloads**. See the [license](#license) for permitted uses and third-party terms.
 
 ---
 
@@ -48,7 +48,7 @@ The first launch downloads the default read-aloud model (about 350 MB). For dict
   - reading and dictation work offline after setup. You can turn off [update checks](#updates). Hearsay collects no telemetry.
   - dictation rejects fields identified as passwords and leaves the clipboard alone.
 - ⚙️ **Easy to adjust:** the tray menu follows your system's light or dark theme, and has a **Settings** submenu for every option. Changes apply immediately, with no config files needed.
-- 🆓 **Free and open source** (GPL-3.0).
+- 🆓 **Free for personal and internal business use** under the [Hearsay Free Use License](#license).
 
 ---
 
@@ -244,6 +244,7 @@ hearsay voice am_michael            switch voice (by id, or by name: "Michael")
 hearsay speed 1.25                  set the speaking speed, 0.5 – 2.0
 hearsay samples [--all]             save WAV samples of the voices to compare them
 hearsay doctor                      check your setup and report any problems
+hearsay licenses                    print the license and third-party notices for this build
 hearsay autostart on|off            start at login
 hearsay install | uninstall         per-user install / removal
 ```
@@ -307,20 +308,44 @@ If that doesn't explain it, open the log from the tray (**Settings → Open log 
    - wrapped lines and hyphenated words are joined back together;
    - bullets, Markdown and links are tidied;
    - numbers, money, dates and abbreviations are spelled out.
-3. **Pronounce:** words are looked up in Kokoro's pronunciation dictionary. Unknown words, such as names and jargon, are handled by espeak-ng.
+3. **Pronounce:** words are looked up in Kokoro's pronunciation dictionary. For unfamiliar English words, Hearsay uses CMUdict and an embedded pronunciation model. They work offline without an extra download.
 4. **Speak:** the first few words are synthesized immediately and start playing while the rest is prepared. Stop, pause, speed and voice changes take effect right away.
 
 The voice model is [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0 (Apache-2.0). It's downloaded from the [sherpa-onnx model releases](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) and checked against a pinned SHA-256.
 
 Dictation defaults to [NVIDIA Nemotron 3.5 ASR Streaming 0.6B](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) with the English language setting. Hearsay downloads the [160 ms or 80 ms INT8 export](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models) separately and verifies its SHA-256 before extraction. The model is licensed under [OpenMDW 1.1](https://openmdw.ai/license/1-1/).
 
-The compact dictation option is [Banafo’s Kroko English Zipformer](https://huggingface.co/Banafo/Kroko-ASR), also downloaded from sherpa-onnx. See the [model terms](https://huggingface.co/Banafo/Kroko-ASR/blob/main/LICENSE).
+The compact dictation option is [Banafo’s Kroko English Zipformer](https://huggingface.co/Banafo/Kroko-ASR), also downloaded from sherpa-onnx. Banafo describes its community models as CC BY-SA and offers separate commercial models. Review the [provider's terms](https://huggingface.co/Banafo/Kroko-ASR#models) for your use.
 
----
+## License
 
-## Source code, issues and license
+Starting with v0.2.4, Hearsay is proprietary and free to use for personal and internal business purposes under the Hearsay Free Use License. Share the [official download link](https://github.com/Gouldy-C/hearsay-releases/releases/latest). Earlier releases retain their original terms. Third-party libraries and separately downloaded models have their own licenses.
 
-- **Source code and build instructions:** [github.com/Gouldy-C/hearsay](https://github.com/Gouldy-C/hearsay)
-- **Bug reports and feature requests:** [github.com/Gouldy-C/hearsay/issues](https://github.com/Gouldy-C/hearsay/issues)
+Run `hearsay licenses` to read the terms and third-party notices for the running build. This also works after portable updates, which replace only the executables.
 
-Hearsay is free software, licensed under the **GNU General Public License v3.0 or later**. The complete source code for every release is available in the source repository. The Kokoro voice model is licensed under Apache-2.0.
+### Hearsay Free Use License
+
+Version 1.0, applicable to Hearsay 0.2.4 and later releases that include it
+
+Copyright (c) 2026 Christian Gouldy. All rights reserved.
+
+Christian Gouldy grants you a non-exclusive, worldwide, royalty-free license
+to install and run the official Hearsay binaries for personal or internal
+business use, including on multiple devices, and to make backup copies.
+You may share the official download link.
+
+Hearsay is proprietary software. Except as allowed by applicable law or
+separate written permission, you may not redistribute, sell, sublicense,
+modify, or create derivative works of the application. No rights to the
+application source code are granted under this license.
+
+Third-party software and separately downloaded speech models remain subject
+to their own terms. Those terms take precedence for their respective
+components. See THIRD-PARTY-NOTICES.txt or run "hearsay licenses" to read
+the notices for this build. This license does not limit rights granted
+under earlier releases or under any third-party license.
+
+The software is provided "as is", without warranties of any kind, including
+merchantability, fitness for a particular purpose and non-infringement.
+To the extent permitted by law, the author is not liable for any claim,
+loss or damage arising from the software or its use.
