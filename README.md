@@ -19,6 +19,8 @@ This repository hosts the **ready-to-run downloads**. The source code lives at *
 | **Ubuntu 24.04+ / Debian 13+** (64-bit) | **[hearsay-linux-amd64.deb](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/hearsay-linux-amd64.deb)** |
 | **Other Linux** (x86-64) | **[hearsay-linux-x64.tar.gz](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/hearsay-linux-x64.tar.gz)** |
 
+**Upgrading from v0.2.0 or earlier?** Install the latest version manually once. Starting with v0.2.1, Hearsay [prompts you about new versions](#updates).
+
 These links always point to the newest version. Checksums are in [`SHA256SUMS.txt`](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/SHA256SUMS.txt).
 
 The first launch downloads the voice model (about 350 MB). The first press of **Ctrl+Alt+D** downloads the optional dictation model (about 475 MB). Each feature works offline after its download.
@@ -29,7 +31,7 @@ The first launch downloads the voice model (about 350 MB). The first press of **
 
 - **Live dictation** types as you speak in supported text fields. [Set up your microphone and try it](#live-dictation).
 - 🗣️ **Reads any highlighted text aloud:** select text, press **Ctrl+Alt+S**, listen. Pressing it again on new text interrupts the old reading and starts the new one.
-- 🎙️ **Natural voices:** 28 English voices with US and UK accents, female and male. Keep a favorite female and a favorite male voice one click away in the tray menu, and preview any voice before choosing it.
+- 🎙️ **Natural voices:** 28 English voices with US and UK accents, female and male. Find your two favorites at the top of the **Voice** menu. Choosing a voice plays a short preview when Hearsay is idle.
 - ⚡ **Starts almost instantly:** the first few words are spoken a fraction of a second after the hotkey. Long text is read sentence by sentence while the rest is prepared in the background.
 - 🌐 **Works in almost any app:**
   - browsers, Word, LibreOffice and PDF readers;
@@ -43,7 +45,7 @@ The first launch downloads the voice model (about 350 MB). The first press of **
 - 🎧 **Headphone-friendly:** Bluetooth headphones often mute themselves during silence and swallow the first word. Hearsay detects them and wakes them up first, so you hear every word.
 - ⏯️ **Full control:** stop, pause/resume, faster and slower hotkeys all take effect immediately. It can also read whatever is on the clipboard.
 - 🔒 **Private by design:**
-  - fully offline, with no telemetry;
+  - reading and dictation work offline after setup. You can turn off [update checks](#updates). Hearsay collects no telemetry.
   - dictation rejects fields identified as passwords and leaves the clipboard alone.
 - ⚙️ **Easy to adjust:** the tray menu follows your system's light or dark theme, and has a **Settings** submenu for every option. Changes apply immediately, with no config files needed.
 - 🆓 **Free and open source** (GPL-3.0).
@@ -66,7 +68,7 @@ Setup:
 
 A speaker icon appears in the system tray (you may need to click the **^** arrow next to the clock to see it). Hover over it to watch the one-time voice download. When it says **Ready**, highlight some text anywhere and press **Ctrl+Alt+S**.
 
-> **"Windows protected your PC"?** Windows shows this for new apps it hasn't seen often yet. Click **More info → Run anyway**.
+> **Windows SmartScreen** may warn you because the installer is unsigned. Use the official download above and [verify its checksum](#verifying-your-download-optional) before running it.
 
 **Portable version:** if you'd rather not install anything, download **[hearsay-windows-x64-portable.zip](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/hearsay-windows-x64-portable.zip)**. Unzip it anywhere and double-click `hearsayw.exe`. It runs from that folder until you quit it from the tray icon.
 
@@ -158,25 +160,35 @@ Every hotkey can be changed from the tray menu (**Settings → Hotkeys**).
 
 ### Tray menu
 
-Click the speaker icon in the system tray for:
+The icon shows what Hearsay is doing. Open the menu for the same status in words.
 
-- **Start dictation** or **Finish dictation** controls the microphone.
-- **Female voice / Male voice:** your two favorite voices, one click each. Choosing a voice plays a short preview.
-- **More voices:** all 28 voices, grouped by accent (US / UK) and gender. The one you pick becomes your featured voice for that gender.
-- **Speed:** 0.75× to 2×.
-- **Settings ▸:**
-  - **Volume** and **Start speaking** (how quickly speech begins).
-  - **Headphones & audio wake-up:** extra wake-up time for Bluetooth headphones, and how long to keep them awake between readings.
-  - **Hotkeys:** pick from ready-made key combinations for each action.
-  - **Reading:**
-    - say "No text selected" when nothing is highlighted;
-    - read links as "link to site";
-    - skip Markdown symbols;
-    - set the longest selection to read.
-  - **Getting the selected text:** how Hearsay grabs the selection, for apps that need special handling.
-  - **CPU threads** used by the voice.
-  - **Start at login**, **Open settings file…**, **Open log file…**, **Reset all settings to defaults**.
-- **Quit Hearsay.**
+| Icon | Activity |
+| --- | --- |
+| Blue speaker | Ready |
+| Amber hourglass | Preparing speech, starting or finishing dictation, or processing a download |
+| Green play button | Reading aloud |
+| Purple pause bars | Playback paused |
+| Red circle | Listening to the microphone |
+
+The main menu has **Read selection**, **Start dictation**, **Pause** or **Resume**, and **Stop**. During dictation, use **Finish dictation** to complete the last word or **Cancel dictation** to discard pending speech.
+
+- **Voice** shows your current voice. The two favorites appear first, followed by all 28 voices grouped by accent and gender. Choosing a voice updates its favorite and plays a short preview when idle.
+- **Speed** adjusts playback from 0.75× to 2×.
+- **Settings → Audio** groups volume, startup timing, Bluetooth wake-up and speech CPU threads. Other settings cover shortcuts, reading, text selection, desktop integration, automatic checks and start at login.
+
+### Updates
+
+While Hearsay runs, it checks the [public release repository](https://github.com/Gouldy-C/hearsay-releases/releases/latest) at startup and every 30 minutes. Only newer stable releases trigger a prompt. Hearsay waits until you finish reading or dictating before showing it. Declining keeps your current version and leaves **Install … and restart** in the tray. The same release prompts at most once per session.
+
+You can select **Check for updates…** at any time when no update is pending. For offline use, turn off **Settings → Check for updates every 30 minutes** or set `check_automatically = false` under `[updates]`. The checks contact GitHub without sending your text, audio or settings.
+
+After approval, Hearsay downloads the package for your installation and checks its SHA-256 against GitHub and the release manifest. If you start reading or dictating during the download, installation waits until you finish. The app restarts in place and keeps your settings and speech models.
+
+- Windows installations use the Windows installer. Portable Windows and per-user Linux copies replace the two programs in their current folder, which must be writable.
+- Debian packages use `pkexec` and `dpkg`. Approve the system authorization prompt to proceed.
+- Linux uses Zenity or KDialog for the prompt. Without either, check the tray for **Install … and restart**. A desktop notification is also attempted with `notify-send`.
+
+Automatic updates start with v0.2.1. Users of earlier versions need to install this version manually once.
 
 ### Voices
 
@@ -195,7 +207,7 @@ Run `hearsay voices` to list them all. To hear and compare them, run `hearsay sa
 
 ### Command line
 
-Everything in the tray is also available from a terminal. On Windows, tick **Add the "hearsay" command to my terminal (PATH)** during setup, then open a new terminal. Without it, run `hearsay.exe` from `%LOCALAPPDATA%\Programs\Hearsay`.
+Use the command line to control speech and dictation. Manage updates from the tray. On Windows, tick **Add the "hearsay" command to my terminal (PATH)** during setup, then open a new terminal. Without it, run `hearsay.exe` from `%LOCALAPPDATA%\Programs\Hearsay`.
 
 ```text
 hearsay start | quit | status       start / stop / check the background service
@@ -239,13 +251,13 @@ If that doesn't explain it, open the log from the tray (**Settings → Open log 
 
 | Problem | Fix |
 |---------|-----|
-| The first word is cut off (usually Bluetooth headphones) | Tray → **Settings → Headphones & audio wake-up**: give Bluetooth more wake-up time. |
-| A short delay before speech starts | Tray → **Settings → Headphones & audio wake-up**: keep the headphones awake longer between readings. |
+| The first word is cut off (usually Bluetooth headphones) | Increase **Settings → Audio → Audio wake-up → Extra for Bluetooth**. |
+| A short delay before speech starts | Increase **Settings → Audio → Audio wake-up → Keep headphones awake**. |
 | "No text selected" | Make sure the text is really highlighted. On Windows, apps running as administrator can't be read by normal apps. |
 | A Chrome or Electron app reads nothing on Linux | Start the app with `--force-renderer-accessibility`. |
 | Dictation does not type | Check the tray for **Listening**, confirm microphone access, and try a standard text field. On Linux, enable accessibility before focusing the field. |
 | Ctrl+Alt+S does nothing | Run `hearsay doctor`. Another app may already be using that key; pick a different one under **Settings → Hotkeys**. |
-| Windows "protected your PC" warning | Click **More info → Run anyway**. |
+| Windows "protected your PC" warning | The installer is unsigned. [Verify the download](#verifying-your-download-optional) before running it. |
 
 ---
 
@@ -256,7 +268,7 @@ If that doesn't explain it, open the log from the tray (**Settings → Open log 
 - **Disk:** allow 2 GB of free space for the app, both models and temporary downloads.
 - **CPU and memory:** any modern CPU. The voice runs on the CPU (no GPU needed) and uses up to about 450 MB of RAM while speaking.
 - **Microphone:** required for dictation. Hearsay uses your default input device.
-- **Internet:** required for the initial model downloads.
+- **Internet:** required for model downloads, update checks and installing updates from the tray.
 
 ---
 
