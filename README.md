@@ -23,7 +23,7 @@ This repository hosts the **ready-to-run downloads**. The source code lives at *
 
 These links always point to the newest version. Checksums are in [`SHA256SUMS.txt`](https://github.com/Gouldy-C/hearsay-releases/releases/latest/download/SHA256SUMS.txt).
 
-The first launch downloads the voice model (about 350 MB). The first press of **Ctrl+Alt+D** downloads the optional dictation model (about 475 MB). Each feature works offline after its download.
+The first launch downloads the default read-aloud model (about 350 MB). For dictation, press **Ctrl+Alt+D** to download the recommended model (about 475 MB) or [choose a smaller model](#choose-your-speech-models) in the tray. Each feature works offline after its download.
 
 ---
 
@@ -42,7 +42,7 @@ The first launch downloads the voice model (about 350 MB). The first press of **
   - joins lines that were wrapped or hyphenated;
   - skips Markdown symbols and bullets;
   - can say "link to example.com" instead of reading out a long URL.
-- 🎧 **Headphone-friendly:** Bluetooth headphones often mute themselves during silence and swallow the first word. Hearsay detects them and wakes them up first, so you hear every word.
+- 🎧 **Headphone wake-up** can play a quiet tone before speech to help USB or Bluetooth headphones that miss the first word. [See the audio settings](#troubleshooting).
 - ⏯️ **Full control:** stop, pause/resume, faster and slower hotkeys all take effect immediately. It can also read whatever is on the clipboard.
 - 🔒 **Private by design:**
   - reading and dictation work offline after setup. You can turn off [update checks](#updates). Hearsay collects no telemetry.
@@ -130,10 +130,28 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 
 ## Using Hearsay
 
+### Choose your speech models
+
+Open the tray and go to **Settings → Dictation models** or **Settings → Read-aloud models**. Select a model to download it. Hearsay shows the progress in the tray and verifies the download before loading it. Select the row marked **Cancel** to stop a pending change.
+
+| Feature | Model | Download | When to choose it |
+| --- | --- | ---: | --- |
+| Dictation | Nemotron 3.5 · 160 ms | 475 MB | Recommended default for live English dictation |
+| Dictation | Nemotron 3.5 · 80 ms | 475 MB | Try shorter audio chunks if your computer can keep up |
+| Dictation | Kroko Zipformer | 57 MB | Smaller download for limited storage or slower hardware |
+| Read aloud | Kokoro 1.0 | 350 MB | Recommended full-precision voice model |
+| Read aloud | Kokoro 1.0 INT8 | 132 MB | Smaller model with the same 28 English voices |
+
+Both features work offline once their models are installed. The chunk sizes describe the recognizer, and actual typing delay depends on the microphone, processor and speech. Use **Voice** in the main menu to change speakers independently of the model.
+
+You can keep using the current model while another downloads. Hearsay waits for the current reading or dictation to finish before switching, then remembers your choice. A failed or cancelled switch keeps the previous selection. Installing a model never starts the microphone.
+
+To free space, choose **Delete downloaded model** in the relevant model menu. Switch away from the selected model before deleting it. You can reinstall a deleted model by selecting it again. **Restore defaults** resets preferences and keeps your model choices.
+
 ### Live dictation
 
-1. Press **Ctrl+Alt+D** once to download the optional speech recognition model (about 475 MB). Check the tray or `hearsay status` for progress. Setup leaves the microphone off.
-2. Click where you want to type, for example in an email draft, chat box or document. Press **Ctrl+Alt+D** again. Wait for **Listening** in the tray before speaking. The first session takes a moment to load.
+1. If you haven’t chosen a model yet, press **Ctrl+Alt+D** once to download the recommended speech recognition model (about 475 MB). Check the tray or `hearsay status` for progress. Setup leaves the microphone off.
+2. Click where you want to type, for example in an email draft, chat box or document. Press **Ctrl+Alt+D**. Wait for **Listening** in the tray before speaking. Hearsay prepares an installed dictation model in the background without opening the microphone. If the model is still loading when the red icon appears, Hearsay keeps up to 10 seconds of opening audio in memory and transcribes it in order.
 3. Speak in English. Words appear at the cursor while you talk. Hearsay uses the default microphone. You can pause between phrases.
 4. In the default **Press to toggle** mode, press **Ctrl+Alt+D** again to finish the last word and stop. **Ctrl+Alt+X** discards pending speech immediately. Text already typed stays in the field.
 
@@ -257,8 +275,9 @@ If that doesn't explain it, open the log from the tray (**Settings → Open log 
 
 | Problem | Fix |
 |---------|-----|
-| The first word is cut off (usually Bluetooth headphones) | Increase **Settings → Audio → Audio wake-up → Extra for Bluetooth**. |
-| A short delay before speech starts | Increase **Settings → Audio → Audio wake-up → Keep headphones awake**. |
+| The first word is cut off on headphones | Try **Settings → Audio → Audio wake-up → Headphone wake-up signal → 350 ms**. A quiet bass tone ends before speech. Try 500 or 800 ms if needed, or choose **Off** (the default) if you hear the tone. |
+| Headphones hiss between readings | Set **Settings → Audio → Audio wake-up → Keep audio open silently** to **Off**. Some headphones hiss while an audio stream is open. |
+| A short delay before speech starts | Increase **Settings → Audio → Audio wake-up → Keep audio open silently** to reuse the stream between readings. |
 | "No text selected" | Make sure the text is really highlighted. On Windows, apps running as administrator can't be read by normal apps. |
 | A Chrome or Electron app reads nothing on Linux | Start the app with `--force-renderer-accessibility`. |
 | Dictation does not type | Focus an editable text field within 15 seconds and wait for the red recording icon. Check microphone access. On Linux, enable accessibility before focusing the field. |
@@ -272,7 +291,7 @@ If that doesn't explain it, open the log from the tray (**Settings → Open log 
 
 - **Windows:** Windows 10 or 11, 64-bit.
 - **Linux:** x86-64 with glibc 2.39 or newer (Ubuntu 24.04+, Debian 13+, Fedora 40+ and similar), and a PulseAudio, PipeWire or ALSA sound setup.
-- **Disk:** allow 2 GB of free space for the app, both models and temporary downloads.
+- **Disk:** allow 2 GB for the app, the two default models and temporary downloads. Extra models need more space.
 - **CPU and memory:** any modern CPU. The voice runs on the CPU (no GPU needed) and uses up to about 450 MB of RAM while speaking.
 - **Microphone:** required for dictation. Hearsay uses your default input device.
 - **Internet:** required for model downloads, update checks and installing updates from the tray.
@@ -291,9 +310,11 @@ If that doesn't explain it, open the log from the tray (**Settings → Open log 
 3. **Pronounce:** words are looked up in Kokoro's pronunciation dictionary. Unknown words, such as names and jargon, are handled by espeak-ng.
 4. **Speak:** the first few words are synthesized immediately and start playing while the rest is prepared. Stop, pause, speed and voice changes take effect right away.
 
-The voice model is [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0. It's downloaded from the [sherpa-onnx model releases](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models), and its SHA-256 checksum is verified before use.
+The voice model is [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0 (Apache-2.0). It's downloaded from the [sherpa-onnx model releases](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) and checked against a pinned SHA-256.
 
-Dictation uses [NVIDIA Nemotron 3.5 ASR Streaming 0.6B](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) with the English language setting. Hearsay downloads the [160 ms INT8 export](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models) separately and verifies its SHA-256 before extraction. The 160 ms chunk size describes the model. Actual typing delay depends on the audio device, processor and speech. The model is licensed under [OpenMDW 1.1](https://openmdw.ai/license/1-1/).
+Dictation defaults to [NVIDIA Nemotron 3.5 ASR Streaming 0.6B](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) with the English language setting. Hearsay downloads the [160 ms or 80 ms INT8 export](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models) separately and verifies its SHA-256 before extraction. The model is licensed under [OpenMDW 1.1](https://openmdw.ai/license/1-1/).
+
+The compact dictation option is [Banafo’s Kroko English Zipformer](https://huggingface.co/Banafo/Kroko-ASR), also downloaded from sherpa-onnx. See the [model terms](https://huggingface.co/Banafo/Kroko-ASR/blob/main/LICENSE).
 
 ---
 
